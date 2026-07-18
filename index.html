@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Growing Portfolio</title>
+    <style>
+        /* Basic Styling */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #faf7f2;
+            color: #333;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        header {
+            text-align: center;
+            padding: 2rem;
+        }
+
+        /* The Garden Bed (Where flowers grow) */
+        #garden-bed {
+            width: 80%;
+            max-width: 600px;
+            height: 100px;
+            background-color: #e6dfd3;
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            font-size: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: inset 0 4px 6px rgba(0,0,0,0.05);
+            overflow: hidden;
+            padding: 10px;
+        }
+
+        /* Navigation Buttons */
+        nav {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 2rem;
+        }
+
+        nav button {
+            background-color: #fff;
+            border: 2px solid #8fa89b;
+            color: #5a6f64;
+            padding: 10px 20px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+
+        nav button:hover, nav button.active {
+            background-color: #8fa89b;
+            color: white;
+        }
+
+        /* Portfolio Content Sections */
+        .content-section {
+            display: none;
+            width: 80%;
+            max-width: 600px;
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+        }
+
+        .content-section.active {
+            display: block;
+        }
+
+        /* Flower Bloom Animation */
+        .flower {
+            animation: bloom 0.5s ease-out forwards;
+            display: inline-block;
+        }
+
+        @keyframes bloom {
+            0% { transform: scale(0) rotate(-45deg); opacity: 0; }
+            60% { transform: scale(1.2) rotate(10deg); }
+            100% { transform: scale(1) rotate(0deg); opacity: 1; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Welcome to My Portfolio</h1>
+        <p>Explore my work and watch the garden grow!</p>
+    </header>
+
+    <!-- The Flower Garden -->
+    <div id="garden-bed">
+        <!-- Flowers will be injected here by JavaScript -->
+        <span style="font-size: 1rem; color: #888;" id="placeholder">Click navigation below to plant flowers...</span>
+    </div>
+
+    <!-- Navigation -->
+    <nav>
+        <button onclick="navigateTo('about', this)" class="active">About Me</button>
+        <button onclick="navigateTo('projects', this)">Projects</button>
+        <button onclick="navigateTo('contact', this)">Contact</button>
+    </nav>
+
+    <!-- Content Sections -->
+    <section id="about" class="content-section active">
+        <h2>About Me</h2>
+        <p>Hi! I'm a creator who loves building interactive web experiences. As you explore this site, your navigation triggers CSS animations that add unique flowers to the header above.</p>
+    </section>
+
+    <section id="projects" class="content-section">
+        <h2>My Projects</h2>
+        <ul>
+            <li><strong>Project One:</strong> A cool web application.</li>
+            <li><strong>Project Two:</strong> An interactive game.</li>
+            <li><strong>Project Three:</strong> Creative digital art.</li>
+        </ul>
+    </section>
+
+    <section id="contact" class="content-section">
+        <h2>Get In Touch</h2>
+        <p>Feel free to reach out if you want to collaborate on a project!</p>
+        <p>Email: myemail@example.com</p>
+    </section>
+
+    <script>
+        // Array of different flower emojis to keep it interesting
+        const flowerTypes = ['🌸', '🌷', '🌹', '🌻', '🌼', '🌺'];
+        
+        // Track sections the user has already visited so they don't spawn infinite flowers on the same tab
+        const visitedSections = new Set(['about']); 
+
+        function navigateTo(sectionId, buttonElement) {
+            // 1. Hide all sections
+            const sections = document.querySelectorAll('.content-section');
+            sections.forEach(section => section.classList.remove('active'));
+
+            // 2. Remove active class from all buttons
+            const buttons = document.querySelectorAll('nav button');
+            buttons.forEach(btn => btn.classList.remove('active'));
+
+            // 3. Show the target section and activate button
+            document.getElementById(sectionId).classList.add('active');
+            buttonElement.classList.add('active');
+
+            // 4. Plant a flower if this section hasn't been visited yet this session
+            if (!visitedSections.has(sectionId)) {
+                visitedSections.add(sectionId);
+                bloomFlower();
+            }
+        }
+
+        function bloomFlower() {
+            const garden = document.getElementById('garden-bed');
+            const placeholder = document.getElementById('placeholder');
+            
+            // Remove placeholder text on first bloom
+            if (placeholder) {
+                placeholder.remove();
+            }
+
+            // Pick a random flower from our array
+            const randomFlower = flowerTypes[Math.floor(Math.random() * flowerTypes.length)];
+
+            // Create a new span element for the flower
+            const flowerSpan = document.createElement('span');
+            flowerSpan.classList.add('flower');
+            flowerSpan.innerText = randomFlower;
+
+            // Append it to the garden
+            garden.appendChild(flowerSpan);
+        }
+    </script>
+</body>
