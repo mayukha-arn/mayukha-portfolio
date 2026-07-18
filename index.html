@@ -5,7 +5,6 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Mayukha Ajeesh Ramsha Nath | Portfolio</title>
     <style>
-        /* Modern, minimal tech-garden aesthetic */
         body {
             font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
             background-color: #fcfbfa;
@@ -19,7 +18,7 @@
 
         header {
             text-align: center;
-            padding: 4rem 1rem 1.5rem 1rem;
+            padding: 3.5rem 1rem 1.5rem 1rem;
             max-width: 800px;
         }
 
@@ -35,8 +34,23 @@
             font-size: 1.15rem;
             color: #4a5568;
             line-height: 1.6;
-            margin: 0 auto;
+            margin: 0 auto 1rem auto;
             max-width: 650px;
+        }
+
+        header .contact-info {
+            font-size: 0.9rem;
+            color: #718096;
+            font-weight: 500;
+        }
+
+        header .contact-info a {
+            color: #2b6cb0;
+            text-decoration: none;
+        }
+
+        header .contact-info a:hover {
+            text-decoration: underline;
         }
 
         /* The Interactive Garden Display */
@@ -134,7 +148,7 @@
             justify-content: space-between;
             align-items: flex-start;
             flex-wrap: wrap;
-            margin-bottom: 0.5rem;
+            margin-bottom: 0.3rem;
         }
         .item-title {
             font-weight: 700;
@@ -220,93 +234,115 @@
     <header>
         <h1>Mayukha Ajeesh Ramsha Nath</h1>
         <p class="headline">
-            <strong>Computer Science Student at NJIT Albert Dorman Honors College</strong><br>
-            2x Hackathon Winner | GDG President | XR Researcher | Former Software Engineering Intern
+            <strong>BS/MS Candidate in Computer Science + AI at NJIT Albert Dorman Honors College</strong>[cite: 1]<br>
+            2x Hackathon Winner | GDG President | XR Research Assistant | Full-Stack Software Developer[cite: 1]
         </p>
+        <div class="contact-info">
+            908.297.3319[cite: 1] &bull; <a href="mailto:mayukha.arn@gmail.com">mayukha.arn@gmail.com</a>[cite: 1] &bull; <a href="https://linkedin.com/in/mayukha-ar">linkedin.com/in/mayukha-ar</a>[cite: 1] &bull; <a href="https://github.com/mayukha-arn">github.com/mayukha-arn</a>[cite: 1] &bull; Newark, NJ[cite: 1]
+        </div>
     </header>
 
     <!-- The Garden Bed -->
     <div id="garden-bed">
-        <span style="font-size: 0.95rem; color: #a0aec0;" id="placeholder">Navigate through my profile tabs to grow the digital garden...</span>
+        <span style="font-size: 0.95rem; color: #a0aec0;" id="placeholder">Explore my credentials below to watch my digital garden grow...</span>
     </div>
 
     <!-- Navigation Bar -->
     <nav>
-        <button onclick="navigateTo('about', this)" class="active">About</button>
+        <button onclick="navigateTo('about', this)" class="active">About & Education</button>
         <button onclick="navigateTo('experience', this)">Experience</button>
         <button onclick="navigateTo('projects', this)">Projects & Hackathons</button>
-        <button onclick="navigateTo('skills', this)">Skills</button>
+        <button onclick="navigateTo('skills', this)">Skills & Awards</button>
     </nav>
 
-    <!-- ABOUT SECTION -->
+    <!-- ABOUT & EDUCATION SECTION -->
     <section id="about" class="content-section active">
-        <h2>About Me</h2>
-        <p style="line-height: 1.7; font-size: 1.1rem;">
-            I am a software engineer and undergraduate researcher passionate about building inclusive, human-centered technology. My work bridges the gap between deep technical infrastructure—like real-time web systems and spatial computing—and its practical application in accessibility, productivity, and human-computer interaction.
+        <h2>About & Education</h2>
+        <p style="line-height: 1.7; font-size: 1.1rem; margin-bottom: 2rem;">
+            I am a full-stack engineer and undergraduate researcher specializing in artificial intelligence and spatial computing[cite: 1]. Driven by human-centered design thinking, I architecture client-local AI pipelines, optimize enterprise logistics, and rebuild spatial software to solve highly complex multi-user navigation challenges[cite: 1].
         </p>
-        <p style="line-height: 1.7; font-size: 1.1rem;">
-            As the President of Google Developer Groups on Campus at NJIT, I lead a sprawling community of technical students, designing systems and technical pipelines that lower the friction of entering technology fields. Whether I'm building browser-native computer vision tools or deploying collaborative multi-user virtual environments for biomedical research, I strive to design applications that adapt gracefully to the needs of their users.
-        </p>
+
+        <div class="timeline-item">
+            <div class="item-header">
+                <div class="item-title">New Jersey Institute of Technology</div>
+                <div class="item-meta">Expected May 2028[cite: 1]</div>
+            </div>
+            <div class="item-sub">BS/MS, Computer Science + AI | Albert Dorman Honors College[cite: 1]</div>
+            <ul>
+                <li><strong>Scholarship Status:</strong> Recipient of the Full Tuition Scholarship[cite: 1].</li>
+                <li><strong>Academic Standing:</strong> 3.7 GPA, consistently named to the Dean's List[cite: 1].</li>
+                <li><strong>Relevant Coursework:</strong> Database System Design, Data Science, Data Structures & Algorithms, Human-Centered Design Thinking, Operating Systems, Computer Networks[cite: 1].</li>
+            </ul>
+        </div>
     </section>
 
     <!-- EXPERIENCE SECTION -->
     <section id="experience" class="content-section">
-        <h2>Professional & Leadership Experience</h2>
+        <h2>Professional Experience & Leadership</h2>
         
         <!-- Job 1 -->
         <div class="timeline-item">
             <div class="item-header">
-                <div class="item-title">Google Developer Groups on Campus @ NJIT</div>
-                <div class="item-meta">Jan 2026 - Present</div>
+                <div class="item-title">Founder Institute</div>
+                <div class="item-meta">Sep 2025 - Present[cite: 1]</div>
             </div>
-            <div class="item-sub">President (Previously Marketing & Design Lead)</div>
+            <div class="item-sub">Startup Accelerator Program Associate Intern &bull; New York, NY[cite: 1]</div>
             <ul>
-                <li>Lead and scale a 756+ member developer community at NJIT, setting strategic direction across software engineering, cloud architecture, and emerging ecosystems.</li>
-                <li>Drive end-to-end execution of high-impact technical programming including intensive hack nights, industry speaker series, and technical workshops.</li>
-                <li>Direct cross-functional teams across engineering, marketing, and operations to maintain consistent timeline execution across 10+ concurrent initiatives.</li>
-                <li>Support external STEM outreach through NJIT's e-STEM program, coordinating hands-on computer science training modules for elementary school students.</li>
+                <li>Coordinate precise multi-channel logistics for 672 separate accelerator events across 449+ industry mentors with zero scheduling failures[cite: 1].</li>
+                <li>Engineered the core fi.co Homework Review Dashboard, programming a modular four-stage Python AI pipeline separating retriever, agent, evaluator, and output layers[cite: 1].</li>
             </ul>
         </div>
 
         <!-- Job 2 -->
         <div class="timeline-item">
             <div class="item-header">
-                <div class="item-title">Founder Institute</div>
-                <div class="item-meta">Sep 2025 - Present</div>
+                <div class="item-title">iXR Lab (Medical Innovations in Extended Reality), NJIT</div>
+                <div class="item-meta">Jan 2025 - Present[cite: 1]</div>
             </div>
-            <div class="item-sub">Startup Accelerator Program Associate</div>
+            <div class="item-sub">Undergraduate Research Assistant &bull; Newark, NJ[cite: 1]</div>
             <ul>
-                <li>Embedded directly alongside program directors to assist 43 early-stage founders navigating venture initialization, pitch development, and operational scaling.</li>
-                <li>Coordinated infrastructure logistics across 672 localized and global accelerator pipeline events, managing mentor mapping and speaker coordination for 449+ industry veterans.</li>
-                <li>Formulated weekly data-driven metrics and cohorts performance insights to surface ecosystem bottlenecks for executive leadership.</li>
+                <li>Cut simulated virtual task error rates by 30% through targeted user interaction data analysis and structured biomedical ontology streamlining[cite: 1].</li>
+                <li>Selected to present original research findings across 4 competitive regional and national venues in 2026, including the flagship URI Symposium[cite: 1].</li>
             </ul>
         </div>
 
         <!-- Job 3 -->
         <div class="timeline-item">
             <div class="item-header">
-                <div class="item-title">CHXR & MiXR Labs (NJIT)</div>
-                <div class="item-meta">Jan 2025 - Present</div>
+                <div class="item-title">Ama Earth Group</div>
+                <div class="item-meta">Jan 2025 - Aug 2025[cite: 1]</div>
             </div>
-            <div class="item-sub">Undergraduate XR Researcher (Honors Fellowship)</div>
+            <div class="item-sub">Backend + Frontend Development Intern &bull; Remote[cite: 1]</div>
             <ul>
-                <li>Selected for the prestigious Honors Summer Research Institute fellowship to support interdisciplinary extended reality engineering frameworks.</li>
-                <li>Optimized performance and resolved interface, navigation, and cross-system storage bottlenecks on the structural architecture of the VROOM virtual platform.</li>
-                <li>Configured, tested, and deployed multi-user spatial network structures across virtual reality headset fleets ensuring consistent build execution and cross-device compatibility.</li>
+                <li>Analyzed application system performance and behavioral patterns to isolate bottlenecks, successfully decreasing backend API latency by 15% and lifting Core Web Vitals from 69 to 74[cite: 1].</li>
+                <li>Built and verified React/JavaScript UI elements via data-driven design parameters, accelerating user session duration by 30% and significantly lowering bounce metrics[cite: 1].</li>
+                <li>Partnered directly with the Product Manager to establish, prioritize, and monitor software engineering tickets using Jira during active sprint loops[cite: 1].</li>
             </ul>
         </div>
 
-        <!-- Job 4 -->
+        <!-- Leadership 1 -->
         <div class="timeline-item">
             <div class="item-header">
-                <div class="item-title">Ama Earth Group</div>
-                <div class="item-meta">Jan 2025 - Aug 2025</div>
+                <div class="item-title">NJIT Google Developer Groups on Campus</div>
+                <div class="item-meta">May 2025 - Present[cite: 1]</div>
             </div>
-            <div class="item-sub">Full Stack & Digital Content Intern</div>
+            <div class="item-sub">President &bull; Newark, NJ[cite: 1]</div>
             <ul>
-                <li>Architected backend system features using Python, JavaScript, and SQL; developed secure client-server endpoints and managed data systems via DBeaver on Render.</li>
-                <li>Built interactive, fully responsive frontend environments using React.js and CSS, deploying async network handling and interface testing frameworks (Jest, Cypress).</li>
-                <li>Accelerated overall platform organic reach by 10% through data-driven SEO/GEO performance optimizations and running comprehensive engagement format A/B testing campaigns.</li>
+                <li>Govern NJIT's largest technical community workspace composed of over 756+ technical members, engineering hands-on workshops, hack nights, and enterprise tech panels[cite: 1].</li>
+                <li>Direct a multi-tiered cross-functional executive cabinet across core operational lines while serving as lead liaison to structure active speaker panels with 15+ external tech entities[cite: 1].</li>
+            </ul>
+        </div>
+
+        <!-- Leadership 2 -->
+        <div class="timeline-item">
+            <div class="item-header">
+                <div class="item-title">Psyche & Cycle</div>
+                <div class="item-meta">Sep 2025 - Present[cite: 1]</div>
+            </div>
+            <div class="item-sub">Advocate & Web Lead &bull; Newark, NJ[cite: 1]</div>
+            <ul>
+                <li>Programmed the organization's initial public-facing web platform completely from scratch, initializing its digital reach to service a tri-state student ecosystem across NJ, NY, and PA[cite: 1].</li>
+                <li>Propelled local event attendance parameters upward by over 40% in the initial semester post-deployment by evaluating traffic interaction metrics to fuel targeted digital outreach[cite: 1].</li>
             </ul>
         </div>
     </section>
@@ -317,124 +353,111 @@
 
         <!-- Project 1 -->
         <div class="timeline-item">
-            <span class="badge">🏆 1st Place Track Winner — Anthropic Claude Builder Hackathon</span>
+            <span class="badge">🏆 1st Place Track Winner — Anthropic Claude Builder Hackathon (2026)</span>[cite: 1]
             <div class="item-header">
                 <div class="item-title">AdaptIQ</div>
             </div>
-            <div class="item-sub">Browser-Native Neurodivergent Interview Preparation Platform</div>
-            <p style="line-height: 1.6; margin-top: 0;">Designed a completely private, serverless interview assistant that parses user behaviors locally to foster real-time self-regulation during stressful hiring processes.</p>
+            <div class="item-sub">Tech Stack: WebRTC, face-api.js, Claude Sonnet API[cite: 1]</div>
             <ul>
-                <li><strong>Real-Time Perception:</strong> Leveraged WebRTC and face-api.js to process subtle biometrics directly inside the viewport (gaze coordinates, vocal dynamics, facial micro-movements).</li>
-                <li><strong>Privacy Architecture:</strong> Built the runtime entirely client-side to ensure user data remains fully local.</li>
-                <li><strong>Cognitive Translation Layer:</strong> Fed raw data variables into a dedicated profile engine, calling the Claude Sonnet API post-session to safely output compassionate, humanized, and highly actionable diagnostic feedback.</li>
+                <li>Architected an interactive, client-side local interview training environment customized completely for neurodivergent individuals[cite: 1].</li>
+                <li>Integrated the Claude Sonnet API system parameters to translate real-time behavioral biometric coordinates directly into actionable contextual feedback[cite: 1].</li>
+                <li>Scoped, coded, optimized, and pitched the working product solution live in under a tight 24-hour hackathon sprint parameter to win 1st place[cite: 1].</li>
             </ul>
         </div>
 
         <!-- Project 2 -->
         <div class="timeline-item">
-            <span class="badge">🏆 3rd Place Overall & Best Use of AI — Rutgers Hack Day</span>
+            <span class="badge">🏆 3rd Overall & Best Use of AI — Rutgers Hack Day (2026)</span>[cite: 1]
             <div class="item-header">
                 <div class="item-title">Empathy Engine</div>
             </div>
-            <div class="item-sub">Real-Time Vocal Biometric Analysis Chrome Extension</div>
-            <p style="line-height: 1.6; margin-top: 0;">A background utility packaged as a live browser extension that translates complex conversational nuances during pitches and technical client interactions.</p>
+            <div class="item-sub">Tech Stack: React/Vite, Fastify, Gemini 2.0 Flash, pgvector/Supabase[cite: 1]</div>
             <ul>
-                <li><strong>Technical Pipeline:</strong> React + Vite architecture utilizing a Manifest V3 capture script streaming 16kHz mono audio payloads across live WebSockets.</li>
-                <li><strong>Inference Pipeline:</strong> Fed parallel pipelines into a Fastify application logic engine interacting synchronously with Gemini 2.0 Flash models, Presage vocal acoustics engines, and pgvector embeddings via Supabase.</li>
-                <li><strong>Heuristic Feedback:</strong> Instantly detected conversational friction or hidden customer hesitations to generate clean, dynamic prompt advice centered around the Feynman Method.</li>
-            </ul>
-        </div>
-
-        <!-- Project 3 -->
-        <div class="timeline-item">
-            <span class="badge">🔬 Featured Research — NAI National Showcase / Dana Knox Symposium</span>
-            <div class="item-header">
-                <div class="item-title">VROOM (Virtual Reality Ontology Object Manipulation)</div>
-            </div>
-            <div class="item-sub">Spatial Collaborative Mapping Systems</div>
-            <p style="line-height: 1.6; margin-top: 0;">Reimagined massive, convoluted 2D scientific database topologies (over 10,000 dense biomedical nodes) into completely intuitive, immersive 3D spatial virtual editing environments.</p>
-            <ul>
-                <li><strong>Validated Metrics:</strong> Achieved an absolute 100% user objective task completion success rate along with a verified System Usability Scale (SUS) score of 70.94.</li>
-                <li><strong>Social Presence Architecture:</strong> Enabled cross-user synchronous edits and social coordination mechanics yielding clear team-driven strategy paths.</li>
+                <li>Engineered an automated real-time communication streaming pipeline configured to process live user audio and track vocal hesitation or conversational stress metrics[cite: 1].</li>
+                <li>Supervised end-to-end product scoping pipelines and technical team synchronization processes across an intensive 24-hour product sprint[cite: 1].</li>
+                <li>Captured two premier technical awards within a highly competitive landscape comprising more than 50+ total competing engineer groups[cite: 1].</li>
             </ul>
         </div>
     </section>
 
     <!-- SKILLS SECTION -->
     <section id="skills" class="content-section">
-        <h2>Technical Capabilities</h2>
+        <h2>Technical Capabilities & Honors</h2>
         
         <div class="skills-category">
-            <h3>Languages & Databases</h3>
+            <h3>Languages</h3>
             <div class="skills-container">
-                <div class="skill-tag">JavaScript (ES6+)</div>
-                <div class="skill-tag">Python</div>
-                <div class="skill-tag">SQL</div>
-                <div class="skill-tag">PostgreSQL</div>
-                <div class="skill-tag">HTML5 & CSS3</div>
-                <div class="skill-tag">PHP</div>
+                <div class="skill-tag">SQL[cite: 1]</div>
+                <div class="skill-tag">Python[cite: 1]</div>
+                <div class="skill-tag">Java[cite: 1]</div>
+                <div class="skill-tag">C++[cite: 1]</div>
+                <div class="skill-tag">JavaScript[cite: 1]</div>
+                <div class="skill-tag">PHP[cite: 1]</div>
+                <div class="skill-tag">HTML & CSS[cite: 1]</div>
             </div>
         </div>
 
         <div class="skills-category">
-            <h3>Frameworks, Libraries & Core Tech</h3>
+            <h3>Data, Vector & BI Tools</h3>
             <div class="skills-container">
-                <div class="skill-tag">React.js</div>
-                <div class="skill-tag">Node.js</div>
-                <div class="skill-tag">Fastify</div>
-                <div class="skill-tag">Vite</div>
-                <div class="skill-tag">WebRTC</div>
-                <div class="skill-tag">face-api.js</div>
-                <div class="skill-tag">Laravel</div>
+                <div class="skill-tag">Snowflake[cite: 1]</div>
+                <div class="skill-tag">DBeaver[cite: 1]</div>
+                <div class="skill-tag">Supabase[cite: 1]</div>
+                <div class="skill-tag">pgvector[cite: 1]</div>
+                <div class="skill-tag">Tableau[cite: 1]</div>
+                <div class="skill-tag">Power BI[cite: 1]</div>
+                <div class="skill-tag">Excel (Pivots, Formulas)[cite: 1]</div>
+                <div class="skill-tag">Google Sheets[cite: 1]</div>
             </div>
         </div>
 
         <div class="skills-category">
-            <h3>AI, Extended Reality & Vector Tooling</h3>
+            <h3>Project & AI Framework Tools</h3>
             <div class="skills-container">
-                <div class="skill-tag">Prompt Engineering</div>
-                <div class="skill-tag">Gemini API</div>
-                <div class="skill-tag">Claude Sonnet API</div>
-                <div class="skill-tag">Supabase (pgvector)</div>
-                <div class="skill-tag">Virtual Reality (VR)</div>
-                <div class="skill-tag">Unity Development</div>
-                <div class="skill-tag">Ontologies & Data Models</div>
+                <div class="skill-tag">Claude[cite: 1]</div>
+                <div class="skill-tag">Gemini API[cite: 1]</div>
+                <div class="skill-tag">Jira[cite: 1]</div>
+                <div class="skill-tag">Confluence[cite: 1]</div>
+                <div class="skill-tag">Git & GitHub[cite: 1]</div>
+                <div class="skill-tag">Figma[cite: 1]</div>
+                <div class="skill-tag">WebRTC[cite: 1]</div>
+                <div class="skill-tag">face-api.js[cite: 1]</div>
             </div>
         </div>
 
         <div class="skills-category">
-            <h3>Testing & Deployment</h3>
+            <h3>Certifications</h3>
             <div class="skills-container">
-                <div class="skill-tag">Git & GitHub</div>
-                <div class="skill-tag">Jest</div>
-                <div class="skill-tag">Cypress</div>
-                <div class="skill-tag">Render</div>
-                <div class="skill-tag">DBeaver</div>
+                <div class="skill-tag">Relational Databases and SQL &mdash; Stanford Online[cite: 1]</div>
+            </div>
+        </div>
+
+        <div class="skills-category">
+            <h3>Honors & Academic Awards</h3>
+            <div class="skills-container">
+                <div class="skill-tag">National Academy of Inventors Annual Conference Presenter (2026)[cite: 1]</div>
+                <div class="skill-tag">Honors Summer Research Institute Fellowship (2025 & 2026)[cite: 1]</div>
+                <div class="skill-tag">Dr. James F. Stevenson Innovation Award (2025)[cite: 1]</div>
+                <div class="skill-tag">NJAC Foundation SHI International Scholarship (2024)[cite: 1]</div>
+                <div class="skill-tag">URI Symposium Honorable Mention (Top 15% out of 150)[cite: 1]</div>
             </div>
         </div>
     </section>
 
     <script>
-        // Array of botanical symbols that update with every click
         const flowerTypes = ['🌸', '🌷', '🌹', '🌻', '🌼', '🌺', '🌱', '🌿', '🍀', '💮'];
-        
-        // Track unique page selections to incentivize exploring everything
         const visitedSections = new Set(['about']); 
 
         function navigateTo(sectionId, buttonElement) {
-            // 1. Swap section views
             const sections = document.querySelectorAll('.content-section');
             sections.forEach(section => section.classList.remove('active'));
 
-            // 2. Clear out existing tab selections
             const buttons = document.querySelectorAll('nav button');
             buttons.forEach(btn => btn.classList.remove('active'));
 
-            // 3. Highlight targeted buttons and panels
             document.getElementById(sectionId).classList.add('active');
             buttonElement.classList.add('active');
 
-            // 4. Bloom a plant on every new navigation transition
             if (!visitedSections.has(sectionId)) {
                 visitedSections.add(sectionId);
                 bloomFlower();
