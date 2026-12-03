@@ -7,6 +7,9 @@
     --tetris-green: #00aa00;
     --tetris-red: #ff0000;
     --tetris-purple: #cc00ff;
+    --tetris-dark: #0a0e27;
+    --tetris-grid: #1a1f3a;
+    --tetris-grid-light: #252d47;
 }
 
 /* Base Styles */
@@ -15,240 +18,172 @@
 }
 
 body {
-    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
-    background-color: #fcfbfa;
-    color: #2d3748;
+    font-family: 'Courier New', monospace;
+    background-color: var(--tetris-dark);
+    background-image:
+        linear-gradient(0deg, transparent 24%, rgba(0, 240, 241, 0.05) 25%, rgba(0, 240, 241, 0.05) 26%, transparent 27%, transparent 74%, rgba(0, 240, 241, 0.05) 75%, rgba(0, 240, 241, 0.05) 76%, transparent 77%, transparent),
+        linear-gradient(90deg, transparent 24%, rgba(0, 240, 241, 0.05) 25%, rgba(0, 240, 241, 0.05) 26%, transparent 27%, transparent 74%, rgba(0, 240, 241, 0.05) 75%, rgba(0, 240, 241, 0.05) 76%, transparent 77%, transparent);
+    background-size: 40px 40px;
+    color: #ffffff;
     margin: 0;
-    padding: 0;
+    padding: 20px;
     display: flex;
     flex-direction: column;
     align-items: center;
     position: relative;
     overflow-x: hidden;
+    min-height: 100vh;
 }
 
-/* Tetris Background Animation */
+/* Tetris Background Grid Animation */
 .tetris-background {
     position: fixed;
     top: 0;
     left: 0;
     width: 100%;
     height: 100%;
-    background: rgba(252, 251, 250, 0.98);
+    background: var(--tetris-dark);
+    background-image:
+        linear-gradient(0deg, transparent 24%, rgba(0, 240, 241, 0.03) 25%, rgba(0, 240, 241, 0.03) 26%, transparent 27%, transparent 74%, rgba(0, 240, 241, 0.03) 75%, rgba(0, 240, 241, 0.03) 76%, transparent 77%, transparent),
+        linear-gradient(90deg, transparent 24%, rgba(0, 240, 241, 0.03) 25%, rgba(0, 240, 241, 0.03) 26%, transparent 27%, transparent 74%, rgba(0, 240, 241, 0.03) 75%, rgba(0, 240, 241, 0.03) 76%, transparent 77%, transparent);
+    background-size: 40px 40px;
     z-index: -1;
     pointer-events: none;
 }
 
+/* Tetris blocks are purely decorative in background */
 .tetris-block {
-    position: absolute;
-    opacity: 0.08;
-    animation: tetris-fall linear infinite;
+    display: none;
 }
 
-.block-i {
-    width: 40px;
-    height: 160px;
-    background: var(--tetris-cyan);
-    left: 5%;
-    top: -160px;
-    animation-duration: 15s;
-}
-
-.block-o {
-    width: 80px;
-    height: 80px;
-    background: var(--tetris-yellow);
-    left: 15%;
-    top: -80px;
-    animation-duration: 18s;
-    animation-delay: -2s;
-}
-
-.block-t {
-    width: 40px;
-    height: 120px;
-    background: var(--tetris-purple);
-    left: 25%;
-    top: -120px;
-    animation-duration: 16s;
-    animation-delay: -4s;
-}
-
-.block-s {
-    width: 80px;
-    height: 40px;
-    background: var(--tetris-green);
-    left: 35%;
-    top: -40px;
-    animation-duration: 17s;
-    animation-delay: -6s;
-}
-
-.block-z {
-    width: 80px;
-    height: 40px;
-    background: var(--tetris-red);
-    left: 55%;
-    top: -40px;
-    animation-duration: 19s;
-    animation-delay: -3s;
-}
-
-.block-j {
-    width: 40px;
-    height: 120px;
-    background: var(--tetris-blue);
-    left: 70%;
-    top: -120px;
-    animation-duration: 20s;
-    animation-delay: -5s;
-}
-
-.block-l {
-    width: 80px;
-    height: 40px;
-    background: var(--tetris-orange);
-    left: 85%;
-    top: -40px;
-    animation-duration: 16.5s;
-    animation-delay: -7s;
-}
-
-@keyframes tetris-fall {
-    0% {
-        transform: translateY(0) rotate(0deg);
-    }
-    100% {
-        transform: translateY(100vh) rotate(360deg);
-    }
-}
-
-/* Header Styles */
+/* Header Styles - Game-like appearance */
 header {
     text-align: center;
-    padding: 3.5rem 1rem 1.5rem 1rem;
-    max-width: 800px;
+    padding: 2rem 1rem 1rem;
+    max-width: 900px;
     position: relative;
     z-index: 1;
+    background: rgba(10, 14, 39, 0.5);
+    border: 3px solid var(--tetris-cyan);
+    border-radius: 8px;
+    box-shadow: 0 0 20px rgba(0, 240, 241, 0.3), inset 0 0 20px rgba(0, 240, 241, 0.1);
+    margin-bottom: 2rem;
 }
 
 header h1 {
     margin: 0 0 0.5rem 0;
-    font-size: 2.8rem;
-    color: #1a202c;
+    font-size: 2.5rem;
+    color: var(--tetris-cyan);
     font-weight: 800;
-    letter-spacing: -0.05em;
+    letter-spacing: 2px;
+    text-shadow: 0 0 10px rgba(0, 240, 241, 0.5);
+    font-family: 'Courier New', monospace;
 }
 
 header .headline {
-    font-size: 1.15rem;
-    color: #4a5568;
+    font-size: 1rem;
+    color: #a0d8ff;
     line-height: 1.6;
     margin: 0 auto 1rem auto;
     max-width: 650px;
 }
 
 header .contact-info {
-    font-size: 0.9rem;
-    color: #718096;
+    font-size: 0.85rem;
+    color: #7dd3fc;
     font-weight: 500;
 }
 
 header .contact-info a {
-    color: #2b6cb0;
+    color: var(--tetris-cyan);
     text-decoration: none;
-    transition: color 0.2s;
+    transition: all 0.2s;
+    text-shadow: 0 0 5px rgba(0, 240, 241, 0.3);
 }
 
 header .contact-info a:hover {
-    color: var(--tetris-cyan);
-    text-decoration: underline;
+    color: var(--tetris-yellow);
+    text-shadow: 0 0 10px rgba(255, 255, 0, 0.5);
 }
 
-/* Garden Display with Tetris Border */
+/* Garden Display with Game Board Style */
 #garden-bed {
     width: 90%;
     max-width: 750px;
-    height: 90px;
-    background-color: #f0ede6;
-    border: 3px solid transparent;
-    border-image: linear-gradient(45deg, var(--tetris-cyan), var(--tetris-blue), var(--tetris-purple), var(--tetris-orange)) 1;
-    border-radius: 24px;
+    height: 100px;
+    background-color: rgba(26, 31, 58, 0.6);
+    border: 2px solid var(--tetris-cyan);
+    border-radius: 4px;
     display: flex;
     align-items: center;
     justify-content: center;
     gap: 14px;
     font-size: 2.4rem;
     margin-bottom: 2.5rem;
-    box-shadow: 0 4px 20px rgba(0, 240, 241, 0.1), inset 0 4px 8px rgba(0, 0, 0, 0.03);
+    box-shadow: 0 0 20px rgba(0, 240, 241, 0.2), inset 0 0 10px rgba(0, 240, 241, 0.05);
     padding: 0 20px;
     position: relative;
     z-index: 1;
+    overflow: hidden;
 }
 
-/* Navigation Bar with Tetris Colors */
+/* Navigation Bar - Game Menu Style */
 nav {
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
     gap: 8px;
     margin-bottom: 3rem;
-    background: #ffffff;
-    padding: 8px;
-    border-radius: 40px;
-    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
-    border: 1px solid #edf2f7;
+    background: rgba(26, 31, 58, 0.4);
+    padding: 12px;
+    border: 2px solid var(--tetris-grid-light);
+    border-radius: 4px;
+    box-shadow: 0 0 15px rgba(0, 240, 241, 0.1);
     position: relative;
     z-index: 1;
 }
 
 nav button {
-    background: none;
-    border: none;
-    color: #718096;
-    padding: 12px 24px;
-    border-radius: 30px;
+    background: rgba(26, 31, 58, 0.8);
+    border: 1px solid var(--tetris-grid-light);
+    color: #7dd3fc;
+    padding: 10px 20px;
+    border-radius: 3px;
     cursor: pointer;
     font-weight: 600;
-    font-size: 0.95rem;
-    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    font-size: 0.9rem;
+    transition: all 0.2s;
     position: relative;
-    overflow: hidden;
-}
-
-nav button::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: -100%;
-    width: 100%;
-    height: 100%;
-    background: linear-gradient(90deg, var(--tetris-cyan), var(--tetris-blue), var(--tetris-purple));
-    z-index: -1;
-    transition: left 0.3s ease;
+    font-family: 'Courier New', monospace;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
 }
 
 nav button:hover {
-    color: #1a202c;
-    background-color: #f7fafc;
+    background: rgba(0, 240, 241, 0.1);
+    border-color: var(--tetris-cyan);
+    color: var(--tetris-cyan);
+    box-shadow: 0 0 10px rgba(0, 240, 241, 0.2);
 }
 
 nav button.active {
-    background: linear-gradient(135deg, #2d3748 0%, #1a202c 100%);
-    color: #ffffff;
-    box-shadow: 0 4px 12px rgba(45, 55, 72, 0.3), 0 0 20px rgba(0, 240, 241, 0.2);
+    background: var(--tetris-cyan);
+    color: var(--tetris-dark);
+    border-color: var(--tetris-cyan);
+    box-shadow: 0 0 20px rgba(0, 240, 241, 0.4), inset 0 0 10px rgba(255, 255, 255, 0.2);
+    font-weight: 700;
 }
 
-/* Content Sections */
+/* Content Sections - Game Board Panels */
 .content-section {
     display: none;
     width: 90%;
-    max-width: 750px;
-    background: #ffffff;
-    padding: 3rem;
-    border-radius: 24px;
-    box-shadow: 0 10px 35px rgba(0, 0, 0, 0.03);
-    border: 1px solid #edf2f7;
+    max-width: 800px;
+    background: rgba(10, 14, 39, 0.4);
+    padding: 2.5rem;
+    border-radius: 4px;
+    box-shadow: 0 0 30px rgba(0, 240, 241, 0.15), inset 0 0 20px rgba(0, 240, 241, 0.05);
+    border: 2px solid var(--tetris-cyan);
     margin-bottom: 5rem;
     position: relative;
     z-index: 1;
@@ -272,20 +207,24 @@ nav button.active {
 
 .content-section h2 {
     margin-top: 0;
-    font-size: 1.8rem;
-    border-bottom: 3px solid #edf2f7;
+    font-size: 1.6rem;
+    border-bottom: 2px solid rgba(0, 240, 241, 0.3);
     padding-bottom: 1rem;
-    color: #1a202c;
+    color: var(--tetris-cyan);
     font-weight: 700;
-    background: linear-gradient(90deg, #2d3748 0%, var(--tetris-purple) 100%);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
+    text-shadow: 0 0 10px rgba(0, 240, 241, 0.3);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-family: 'Courier New', monospace;
 }
 
 /* Timeline & Items */
 .timeline-item {
     margin-bottom: 2.5rem;
+    padding: 1.5rem;
+    background: rgba(37, 45, 71, 0.4);
+    border-left: 3px solid var(--tetris-cyan);
+    border-radius: 3px;
 }
 
 .timeline-item:last-child {
@@ -302,27 +241,28 @@ nav button.active {
 
 .item-title {
     font-weight: 700;
-    font-size: 1.2rem;
-    color: #1a202c;
+    font-size: 1.1rem;
+    color: var(--tetris-cyan);
+    text-shadow: 0 0 5px rgba(0, 240, 241, 0.3);
 }
 
 .item-meta {
-    color: #718096;
-    font-size: 0.95rem;
+    color: var(--tetris-yellow);
+    font-size: 0.9rem;
     font-weight: 500;
 }
 
 .item-sub {
-    color: #4a5568;
+    color: #a0d8ff;
     font-weight: 600;
-    font-size: 1rem;
+    font-size: 0.95rem;
     margin-bottom: 0.75rem;
 }
 
 .timeline-item ul {
     margin: 0;
     padding-left: 1.25rem;
-    color: #4a5568;
+    color: #d1e7f9;
 }
 
 .timeline-item li {
@@ -330,33 +270,35 @@ nav button.active {
     line-height: 1.6;
 }
 
-/* Badge Styles with Tetris Theme */
+/* Badge Styles - Game Achievement Style */
 .badge {
-    background-color: #f0fff4;
-    color: #38a169;
+    background: rgba(0, 170, 0, 0.2);
+    color: var(--tetris-green);
     padding: 8px 12px;
-    border-radius: 6px;
-    font-size: 0.85rem;
+    border-radius: 3px;
+    font-size: 0.8rem;
     font-weight: 700;
     text-transform: uppercase;
     display: inline-block;
     margin-bottom: 0.5rem;
-    border-left: 4px solid #38a169;
+    border: 1px solid var(--tetris-green);
+    letter-spacing: 0.5px;
 }
 
 .badge-gold {
-    background-color: #fffff0;
-    color: #d69e2e;
-    border-left-color: #d69e2e;
+    background: rgba(255, 255, 0, 0.1);
+    color: var(--tetris-yellow);
+    border-color: var(--tetris-yellow);
+    text-shadow: 0 0 5px rgba(255, 255, 0, 0.3);
 }
 
 .badge-silver {
-    background-color: #f5f5f5;
-    color: #718096;
-    border-left-color: #718096;
+    background: rgba(100, 100, 150, 0.2);
+    color: #a0d8ff;
+    border-color: #a0d8ff;
 }
 
-/* Spotify Styles */
+/* Spotify Styles - Game UI */
 .spotify-container {
     margin-top: 1.5rem;
 }
@@ -364,39 +306,46 @@ nav button.active {
 .spotify-status {
     text-align: center;
     padding: 2rem;
-    background: linear-gradient(135deg, rgba(0, 240, 241, 0.05) 0%, rgba(204, 0, 255, 0.05) 100%);
-    border-radius: 12px;
-    border: 2px dashed var(--tetris-cyan);
+    background: rgba(37, 45, 71, 0.6);
+    border-radius: 3px;
+    border: 2px solid var(--tetris-cyan);
+    color: #a0d8ff;
 }
 
 .spotify-button {
-    background: linear-gradient(135deg, var(--tetris-cyan) 0%, var(--tetris-purple) 100%);
-    color: white;
-    border: none;
+    background: var(--tetris-cyan);
+    color: var(--tetris-dark);
+    border: 2px solid var(--tetris-cyan);
     padding: 12px 24px;
-    border-radius: 25px;
-    font-weight: 600;
+    border-radius: 3px;
+    font-weight: 700;
     cursor: pointer;
     margin-top: 1rem;
-    transition: transform 0.2s, box-shadow 0.2s;
+    transition: all 0.2s;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-family: 'Courier New', monospace;
 }
 
 .spotify-button:hover {
-    transform: scale(1.05);
-    box-shadow: 0 4px 20px rgba(0, 240, 241, 0.3);
+    background: var(--tetris-dark);
+    color: var(--tetris-cyan);
+    box-shadow: 0 0 20px rgba(0, 240, 241, 0.4);
 }
 
 .current-track {
     margin: 2rem 0;
     padding: 1.5rem;
-    background: linear-gradient(135deg, #1DB954 0%, #191414 100%);
-    border-radius: 12px;
+    background: rgba(37, 45, 71, 0.6);
+    border-radius: 3px;
     color: white;
+    border: 1px solid rgba(0, 240, 241, 0.3);
 }
 
 .current-track h3 {
     margin-top: 0;
-    color: #1DB954;
+    color: var(--tetris-cyan);
+    text-shadow: 0 0 5px rgba(0, 240, 241, 0.3);
 }
 
 #track-info {
@@ -478,7 +427,7 @@ nav button.active {
     color: #718096;
 }
 
-/* Books Styles */
+/* Books Styles - Game Display */
 .books-container {
     margin-top: 2rem;
 }
@@ -488,31 +437,36 @@ nav button.active {
 }
 
 .books-subsection h3 {
-    font-size: 1.3rem;
-    color: #1a202c;
+    font-size: 1.2rem;
+    color: var(--tetris-cyan);
     margin-top: 0;
     margin-bottom: 1.5rem;
     padding-bottom: 0.75rem;
-    border-bottom: 2px solid var(--tetris-cyan);
+    border-bottom: 2px solid rgba(0, 240, 241, 0.3);
+    text-shadow: 0 0 5px rgba(0, 240, 241, 0.2);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
 }
 
 .books-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
     gap: 1.5rem;
 }
 
 .book-card {
-    background: white;
-    border-radius: 12px;
+    background: rgba(26, 31, 58, 0.5);
+    border-radius: 3px;
     overflow: hidden;
-    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+    box-shadow: 0 0 15px rgba(0, 240, 241, 0.1);
+    border: 1px solid rgba(0, 240, 241, 0.2);
     transition: transform 0.3s, box-shadow 0.3s;
 }
 
 .book-card:hover {
-    transform: translateY(-8px) rotateZ(2deg);
-    box-shadow: 0 12px 30px rgba(0, 240, 241, 0.2);
+    transform: translateY(-5px);
+    box-shadow: 0 0 25px rgba(0, 240, 241, 0.3);
+    border-color: rgba(0, 240, 241, 0.5);
 }
 
 .book-cover {
@@ -540,42 +494,44 @@ nav button.active {
 
 .book-title {
     font-weight: 700;
-    font-size: 1.1rem;
+    font-size: 1rem;
     margin: 0 0 0.5rem 0;
     position: relative;
     z-index: 1;
 }
 
 .book-author {
-    font-size: 0.9rem;
-    opacity: 0.95;
+    font-size: 0.85rem;
+    opacity: 0.9;
     position: relative;
     z-index: 1;
 }
 
 .book-progress {
     padding: 1.5rem;
-    background: white;
+    background: rgba(26, 31, 58, 0.8);
 }
 
 .progress-bar {
     width: 100%;
-    height: 8px;
-    background: #edf2f7;
-    border-radius: 10px;
+    height: 10px;
+    background: rgba(0, 240, 241, 0.1);
+    border-radius: 2px;
     overflow: hidden;
     margin-bottom: 0.75rem;
+    border: 1px solid rgba(0, 240, 241, 0.2);
 }
 
 .progress-fill {
     height: 100%;
-    background: linear-gradient(90deg, var(--tetris-cyan) 0%, var(--tetris-purple) 100%);
+    background: linear-gradient(90deg, var(--tetris-cyan) 0%, var(--tetris-blue) 100%);
     transition: width 0.3s ease;
+    box-shadow: 0 0 10px rgba(0, 240, 241, 0.5);
 }
 
 .progress-text {
-    font-size: 0.85rem;
-    color: #718096;
+    font-size: 0.8rem;
+    color: #a0d8ff;
     display: block;
     text-align: center;
 }
@@ -587,49 +543,53 @@ nav button.active {
 .book-card.completed::after {
     content: '✓';
     position: absolute;
-    top: 10px;
-    right: 10px;
-    width: 30px;
-    height: 30px;
+    top: 8px;
+    right: 8px;
+    width: 28px;
+    height: 28px;
     background: var(--tetris-green);
-    color: white;
-    border-radius: 50%;
+    color: var(--tetris-dark);
+    border-radius: 2px;
     display: flex;
     align-items: center;
     justify-content: center;
     font-weight: 700;
     font-size: 1.2rem;
     z-index: 10;
+    border: 1px solid var(--tetris-green);
+    box-shadow: 0 0 10px rgba(0, 170, 0, 0.5);
 }
 
 .book-info {
     padding: 1.5rem;
-    background: white;
+    background: rgba(26, 31, 58, 0.8);
 }
 
 .rating {
-    font-size: 1.1rem;
+    font-size: 1rem;
     color: var(--tetris-yellow);
     margin-bottom: 0.5rem;
+    text-shadow: 0 0 5px rgba(255, 255, 0, 0.3);
 }
 
 .read-date {
-    font-size: 0.85rem;
-    color: #718096;
+    font-size: 0.8rem;
+    color: #a0d8ff;
     display: block;
 }
 
-/* Skills Styles */
+/* Skills Styles - Game UI */
 .skills-category {
     margin-bottom: 2rem;
 }
 
 .skills-category h3 {
-    font-size: 1.1rem;
-    color: #718096;
+    font-size: 1rem;
+    color: var(--tetris-cyan);
     margin-bottom: 0.75rem;
     text-transform: uppercase;
-    letter-spacing: 0.05em;
+    letter-spacing: 1px;
+    text-shadow: 0 0 5px rgba(0, 240, 241, 0.2);
 }
 
 .skills-container {
@@ -639,21 +599,22 @@ nav button.active {
 }
 
 .skill-tag {
-    background: linear-gradient(135deg, #f7fafc 0%, #edf2f7 100%);
-    color: #2d3748;
+    background: rgba(37, 45, 71, 0.6);
+    color: #a0d8ff;
     padding: 8px 16px;
-    border-radius: 30px;
-    font-size: 0.9rem;
-    font-weight: 500;
-    border: 2px solid #e2e8f0;
+    border-radius: 3px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    border: 1px solid rgba(0, 240, 241, 0.3);
     transition: all 0.2s;
+    font-family: 'Courier New', monospace;
 }
 
 .skill-tag:hover {
     border-color: var(--tetris-cyan);
-    background: linear-gradient(135deg, rgba(0, 240, 241, 0.1) 0%, rgba(204, 0, 255, 0.05) 100%);
+    background: rgba(0, 240, 241, 0.1);
     color: var(--tetris-cyan);
-    box-shadow: 0 4px 12px rgba(0, 240, 241, 0.15);
+    box-shadow: 0 0 15px rgba(0, 240, 241, 0.2);
 }
 
 /* Flower Animation */
@@ -678,22 +639,30 @@ nav button.active {
 
 /* Responsive Design */
 @media (max-width: 768px) {
+    body {
+        padding: 10px;
+    }
+
+    header {
+        padding: 1.5rem 1rem;
+    }
+
     header h1 {
-        font-size: 2rem;
+        font-size: 1.8rem;
     }
 
     header .headline {
-        font-size: 1rem;
+        font-size: 0.95rem;
     }
 
     nav {
         gap: 4px;
-        padding: 4px;
+        padding: 8px;
     }
 
     nav button {
-        padding: 10px 16px;
-        font-size: 0.85rem;
+        padding: 8px 14px;
+        font-size: 0.8rem;
     }
 
     .content-section {
@@ -702,7 +671,7 @@ nav button.active {
     }
 
     .books-grid {
-        grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+        grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
     }
 
     .track-info {
@@ -714,25 +683,37 @@ nav button.active {
         width: 80px;
         height: 80px;
     }
-
-    .tetris-block {
-        opacity: 0.04;
-    }
 }
 
 @media (max-width: 480px) {
+    body {
+        padding: 8px;
+        background-size: 30px 30px;
+    }
+
     header {
-        padding: 2rem 1rem 1rem;
+        padding: 1.5rem 1rem;
+        margin-bottom: 1.5rem;
     }
 
     header h1 {
-        font-size: 1.5rem;
+        font-size: 1.3rem;
+    }
+
+    header .headline {
+        font-size: 0.85rem;
     }
 
     .content-section {
-        width: 95%;
+        width: 100%;
         padding: 1rem;
-        margin-bottom: 3rem;
+        margin-bottom: 2rem;
+        border-radius: 3px;
+    }
+
+    .content-section h2 {
+        font-size: 1.3rem;
+        margin-bottom: 1rem;
     }
 
     .books-grid {
@@ -741,10 +722,17 @@ nav button.active {
 
     nav {
         flex-direction: column;
-        align-items: stretch;
+        gap: 6px;
+        padding: 6px;
     }
 
     nav button {
         width: 100%;
+        padding: 10px 12px;
+        font-size: 0.75rem;
+    }
+
+    .timeline-item {
+        padding: 1rem;
     }
 }
